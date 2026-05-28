@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: cdss-gateway
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-in-production-use-256-bit-key}
+    access-token-expiry-ms: 900000   # 15 minutes
+    refresh-token-expiry-ms: 604800000  # 7 days
+  rate-limit:
+    requests-per-minute: 100
+    burst-capacity: 150
+
+services:
+  user:    http://cdss-user:8081
+  clinical: http://cdss-clinical:8082
+  drug:    http://cdss-drug:8083
+  ai:      http://cdss-ai:8084
+  integration: http://cdss-integration:8085
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+logging:
+  level:
+    com.cdss: DEBUG
+    org.springframework.security: DEBUG
